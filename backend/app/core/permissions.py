@@ -6,6 +6,7 @@ ROUTE_PERMISSIONS = {
     "courses:write": [UserRole.ADMIN, UserRole.TEACHER],
     "enrollment:write": [UserRole.STUDENT],
     "assignments:write": [UserRole.ADMIN, UserRole.TEACHER],
+    "announcements:write": [UserRole.ADMIN, UserRole.TEACHER],
     "attendance:write": [UserRole.ADMIN, UserRole.TEACHER],
     "grades:write": [UserRole.ADMIN, UserRole.TEACHER],
     "audit:read": [UserRole.ADMIN],

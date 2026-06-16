@@ -1,0 +1,3 @@
+import { request } from '../utils/request';
+import type { Announcement } from '../types/announcement';
+export const announcementApi = { list: (course_id?: string) => request.get<unknown, Announcement[]>('/announcements', { params: { course_id } }), create: (payload: Omit<Announcement, 'id' | 'course_name' | 'created_at' | 'updated_at'>) => request.post<unknown, Announcement>('/announcements', payload), update: (id: string, payload: Partial<Announcement>) => request.patch<unknown, Announcement>('/announcements/' + id, payload), remove: (id: string) => request.delete<unknown, { message: string }>('/announcements/' + id), togglePin: (id: string) => request.post<unknown, Announcement>('/announcements/' + id + '/toggle-pin') };

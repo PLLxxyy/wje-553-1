@@ -7,5 +7,6 @@ from .assignment import Assignment
 from .submission import Submission
 from .attendance import Attendance
 from .audit_log import AuditLog
+from .announcement import Announcement
 
-__all__ = ["Base", "User", "Student", "Course", "Enrollment", "Assignment", "Submission", "Attendance", "AuditLog"]
+__all__ = ["Base", "User", "Student", "Course", "Enrollment", "Assignment", "Submission", "Attendance", "AuditLog", "Announcement"]

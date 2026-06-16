@@ -1,0 +1,4 @@
+import { defineStore } from 'pinia';
+import { announcementApi } from '../api/announcements';
+import type { Announcement } from '../types/announcement';
+export const useAnnouncementStore = defineStore('announcements', { state: () => ({ items: [] as Announcement[] }), actions: { async fetch(courseId?: string) { this.items = await announcementApi.list(courseId); }, async create(payload: Omit<Announcement, 'id' | 'course_name' | 'created_at' | 'updated_at'>) { await announcementApi.create(payload); await this.fetch(payload.course_id); }, async update(id: string, courseId: string, payload: Partial<Announcement>) { await announcementApi.update(id, payload); await this.fetch(courseId); }, async remove(id: string, courseId: string) { await announcementApi.remove(id); await this.fetch(courseId); }, async togglePin(id: string, courseId: string) { await announcementApi.togglePin(id); await this.fetch(courseId); } } });

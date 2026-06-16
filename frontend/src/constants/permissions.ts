@@ -2,6 +2,7 @@ import { UserRole } from './enums';
 export const RoutePermissions = {
   courses: [UserRole.ADMIN, UserRole.TEACHER, UserRole.STUDENT],
   assignments: [UserRole.ADMIN, UserRole.TEACHER, UserRole.STUDENT],
+  announcements: [UserRole.ADMIN, UserRole.TEACHER, UserRole.STUDENT],
   grades: [UserRole.ADMIN, UserRole.TEACHER, UserRole.STUDENT],
   attendance: [UserRole.ADMIN, UserRole.TEACHER, UserRole.STUDENT],
   audit: [UserRole.ADMIN],
@@ -11,4 +12,5 @@ export const ButtonPermissions = {
   changeAttendance: [UserRole.ADMIN, UserRole.TEACHER],
   modifyGrade: [UserRole.ADMIN, UserRole.TEACHER],
   enrollCourse: [UserRole.STUDENT],
+  manageAnnouncement: [UserRole.ADMIN, UserRole.TEACHER],
 } as const;

@@ -28,3 +28,4 @@ class Course(TimestampMixin, Base):
     enrollments = relationship("Enrollment", back_populates="course", cascade="all, delete-orphan")
     assignments = relationship("Assignment", back_populates="course", cascade="all, delete-orphan")
     attendance_records = relationship("Attendance", back_populates="course", cascade="all, delete-orphan")
+    announcements = relationship("Announcement", back_populates="course", cascade="all, delete-orphan")
